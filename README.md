@@ -12,6 +12,14 @@ The follower runs a small state machine.
 | `APPROACH` | Target centered, still far | Drive forward, steering to keep it centered |
 | `ARRIVED` | LIDAR range ahead is under the stop distance | Stop |
 
+### Packages
+
+| Package | Purpose |
+|---|---|
+| `diff_drive_bringup` | Robot description (URDF/xacro with LIDAR and camera), Gazebo worlds including `target_world.sdf`, Gazebo ↔ ROS2 bridge config, simulation launch file |
+| `custom_perception` | `color_detector_node`, `target_follower_node`, and a launch file that starts both |
+
+
 ### Detection
 
 `color_detector_node` uses classical computer vision, with no trained model.
@@ -25,6 +33,11 @@ The follower runs a small state machine.
 The score is the fraction of the bounding box that the blob fills, which is a crude stand-in for confidence.
 
 Images are converted from `sensor_msgs/Image` to NumPy directly, which avoids a `cv_bridge` dependency.
+
+The detector and the follower only share the `/detections` topic, which uses the standard `vision_msgs` type. The detector can be swapped for a different one (for example a neural-network detector) without touching the follower.
+
+The detector also publishes an annotated image on `/detections/image`, which shows a box around the target in RViz.
+
 
 ### Target Following
 
@@ -69,6 +82,7 @@ ros2 launch diff_drive_bringup spawn_robot.launch.py world:=target_world.sdf
 
 # Terminal 2: detector + target follower
 ros2 launch custom_perception target_following.launch.py
+
 # or follow a different color:
 ros2 launch custom_perception target_following.launch.py target_color:=green
 ```
@@ -84,3 +98,11 @@ Only one node should publish to `/cmd_vel` at a time. Make sure `target_follower
 - **No obstacle avoidance.** While approaching, the robot relies only on the LIDAR stop distance. Something between the robot and the target would stop it or be driven into, depending on where it sits.
 - **Low camera.** The camera sits a few centimeters off the ground, so tall objects are cut off at the top of the frame when the robot gets close.
 - **Slow simulation.** On the development machine the sim ran below real time, so the camera published about 9 Hz instead of the configured 15 Hz.
+
+## Tech stack
+
+![ROS2](https://img.shields.io/badge/ROS2-22314E?style=flat&logo=ros&logoColor=white)
+![Gazebo](https://img.shields.io/badge/Gazebo-F58113?style=flat&logo=gazebo&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat&logo=opencv&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat&logo=ubuntu&logoColor=white)
