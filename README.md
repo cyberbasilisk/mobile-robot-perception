@@ -5,7 +5,7 @@ A custom differential-drive robot with a simulated camera that finds a colored t
 
 The follower runs a small state machine.
 
-| State | When | Action |
+| State | Condition | Action |
 |---|---|---|
 | `SEARCH` | No target seen recently | Rotate in place until one appears |
 | `TRACK` | Target seen, but off-center | Rotate to center it in the image |
