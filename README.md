@@ -109,6 +109,6 @@ Only one node should publish to `/cmd_vel` at a time. Make sure `target_follower
 
 ### What's next
 
-- A YOLO detector node that publishes the same `/detections` messages, with a comparison against this color detector (accuracy, frame rate, failure cases).
+- A YOLO detector node that publishes the same `/detections` messages, with a comparison against the current color detector (accuracy, frame rate, failure cases).
 
 - Combine the detection's bearing with LIDAR range to place the target on a map and navigate to it with Nav2.
