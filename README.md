@@ -91,7 +91,7 @@ In RViz, add an **Image** display on `/detections/image` (set reliability to Bes
 
 Only one node should publish to `/cmd_vel` at a time. Make sure `target_follower_node` is the only publisher.
 
-## Limitations
+### Limitations
 
 - **Color only.** Any object of the target color matches, and the detector knows nothing about shape or what an object is.
 - **Lighting sensitive.** The thresholds were tuned for this world's lighting.
@@ -99,10 +99,16 @@ Only one node should publish to `/cmd_vel` at a time. Make sure `target_follower
 - **Low camera.** The camera sits a few centimeters off the ground, so tall objects are cut off at the top of the frame when the robot gets close.
 - **Slow simulation.** On the development machine the sim ran below real time, so the camera published about 9 Hz instead of the configured 15 Hz.
 
-## Tech stack
+### Tech stack
 
 ![ROS2](https://img.shields.io/badge/ROS2-22314E?style=flat&logo=ros&logoColor=white)
 ![Gazebo](https://img.shields.io/badge/Gazebo-F58113?style=flat&logo=gazebo&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat&logo=opencv&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat&logo=ubuntu&logoColor=white)
+
+### What's next
+
+- A YOLO detector node that publishes the same `/detections` messages, with a comparison against this color detector (accuracy, frame rate, failure cases).
+
+- Combine the detection's bearing with LIDAR range to place the target on a map and navigate to it with Nav2.
